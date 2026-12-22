@@ -9,3 +9,7 @@ data/sim/
 .venv-notebook/
 # raw bills include a staff name
 data/jowi_*.json
+
+# keep notes local; only README.md goes to git
+*.md
+!/README.md
