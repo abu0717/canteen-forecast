@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/canteen.db
+data/sim/
+*.db-journal
+.DS_Store
+.venv-notebook/
+# raw bills include a staff name
+data/jowi_*.json

@@ -1,0 +1,21 @@
+Example ID,True value,Predicted,Error,Cause,Note
+2026-11-07 D01,260,46.3,-213.7,typo or outlier,260 sold vs usual ~30
+2026-07-31 D04,80,12.9,-67.1,typo or outlier,80 sold vs usual ~15
+2026-07-04 D02,70,4.8,-65.2,rare case,holiday / no-class day: few examples
+2026-09-04 D01,82,33.1,-48.9,other,
+2026-09-03 D01,65,28.4,-36.6,other,
+2026-09-08 D02,61,25.3,-35.7,other,
+2026-06-24 D01,23,55.2,32.2,rare case,holiday / no-class day: few examples
+2026-10-19 D06,13,45.1,32.1,missing feature,no sales last week (closed day or new dish)
+2026-09-02 D01,56,29.0,-27.0,other,
+2026-07-13 D01,34,7.7,-26.3,rare case,holiday / no-class day: few examples
+2026-09-07 D02,49,22.8,-26.2,other,
+2026-09-08 D01,59,32.9,-26.1,other,
+2026-09-07 D01,63,37.7,-25.3,other,
+2026-07-14 D01,32,6.9,-25.1,rare case,holiday / no-class day: few examples
+2026-11-06 D02,77,52.5,-24.5,other,
+2026-10-21 D06,21,44.9,23.9,missing feature,no sales last week (closed day or new dish)
+2026-10-20 D06,22,45.1,23.1,missing feature,no sales last week (closed day or new dish)
+2026-10-30 D01,91,69.5,-21.5,other,
+2026-07-07 D04,10,31.4,21.4,rare case,holiday / no-class day: few examples
+2026-07-08 D01,29,7.6,-21.4,rare case,holiday / no-class day: few examples

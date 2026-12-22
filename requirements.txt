@@ -1,0 +1,12 @@
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+openpyxl==3.1.5
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+jinja2==3.1.6
+python-multipart==0.0.34
+requests==2.34.2
+pytest==9.2.0
+httpx==0.29.0

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block heading %}Calendar{% endblock %}
+{% block content %}
+<p class="lead">Holidays, exam weeks and class days change demand. Guesses are pre-filled; correct them here.</p>
+<form method="post" class="card">
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Day</th><th>Holiday</th><th>Exam week</th><th>Class day</th><th>Weather</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><b>{{ r.weekday }}</b> <span class="muted small">{{ r.date }}</span></td>
+        <td><input type="checkbox" name="h_{{ r.date }}" {% if r.is_holiday %}checked{% endif %} aria-label="holiday {{ r.date }}"></td>
+        <td><input type="checkbox" name="e_{{ r.date }}" {% if r.is_exam_week %}checked{% endif %} aria-label="exam week {{ r.date }}"></td>
+        <td><input type="checkbox" name="c_{{ r.date }}" {% if r.is_class_day %}checked{% endif %} aria-label="class day {{ r.date }}"></td>
+        <td class="small muted">{% if r.temperature is not none %}{{ "%.0f"|format(r.temperature) }}°C · {{ r.rain }} mm{% else %}from the forecast{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="form-actions"><button type="submit">Save calendar</button></div>
+</form>
+{% endblock %}

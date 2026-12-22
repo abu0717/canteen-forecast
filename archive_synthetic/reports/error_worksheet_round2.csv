@@ -1,0 +1,21 @@
+Example ID,True value,Predicted,Error,Cause,Note
+2026-11-07 D01,260,38.8,-221.2,typo or outlier,260 sold vs usual ~30
+2026-07-31 D04,80,10.6,-69.4,typo or outlier,80 sold vs usual ~15
+2026-07-04 D02,70,7.0,-63.0,rare case,holiday / no-class day: few examples
+2026-09-04 D01,82,34.6,-47.4,other,
+2026-09-03 D01,65,30.0,-35.0,other,
+2026-07-13 D01,34,7.0,-27.0,rare case,holiday / no-class day: few examples
+2026-09-08 D02,61,34.6,-26.4,other,
+2026-11-05 D06,56,30.7,-25.3,other,
+2026-07-14 D01,32,7.0,-25.0,rare case,holiday / no-class day: few examples
+2026-09-08 D01,59,34.6,-24.4,other,
+2026-08-14 D01,41,18.5,-22.5,rare case,holiday / no-class day: few examples
+2026-09-25 D01,52,74.2,22.2,other,
+2026-11-05 D01,76,53.8,-22.2,other,
+2026-07-08 D01,29,7.0,-22.0,rare case,holiday / no-class day: few examples
+2026-11-06 D06,58,36.0,-22.0,other,
+2026-07-20 D01,28,7.0,-21.0,rare case,holiday / no-class day: few examples
+2026-10-30 D05,43,23.0,-20.0,other,
+2026-07-16 D01,27,7.0,-20.0,rare case,holiday / no-class day: few examples
+2026-07-15 D01,27,7.0,-20.0,rare case,holiday / no-class day: few examples
+2026-06-23 D01,35,54.8,19.8,wrong label,"sold out: label is what was cooked, true demand was higher"

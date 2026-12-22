@@ -1,0 +1,55 @@
+run,date,version,model,params,what_changed,why,cv_mae,cv_std,kept
+1,2026-12-08,exp,dummy_median,{},all rows,first comparison: baselines vs course models,17.405,3.946,no
+1,2026-12-08,exp,same_weekday_last_week,{},all rows,first comparison: baselines vs course models,7.517,1.732,no
+1,2026-12-08,exp,linear_regression,{},all rows,first comparison: baselines vs course models,6.361,0.898,no
+1,2026-12-08,exp,knn,"{""n_neighbors"": 5}",all rows,first comparison: baselines vs course models,6.46,1.256,no
+1,2026-12-08,exp,knn,"{""n_neighbors"": 10}",all rows,first comparison: baselines vs course models,6.356,1.51,no
+1,2026-12-08,exp,knn,"{""n_neighbors"": 20}",all rows,first comparison: baselines vs course models,6.293,1.634,no
+1,2026-12-08,exp,decision_tree,"{""max_depth"": 4}",all rows,first comparison: baselines vs course models,6.839,1.64,no
+1,2026-12-08,exp,decision_tree,"{""max_depth"": 8}",all rows,first comparison: baselines vs course models,6.133,0.963,yes
+1,2026-12-08,exp,decision_tree,"{""max_depth"": 12}",all rows,first comparison: baselines vs course models,6.355,0.941,no
+2,2026-12-08,exp,dummy_median,{},drop typo rows,data check found 10x typos,17.405,3.946,no
+2,2026-12-08,exp,same_weekday_last_week,{},drop typo rows,data check found 10x typos,7.517,1.732,no
+2,2026-12-08,exp,linear_regression,{},drop typo rows,data check found 10x typos,6.361,0.898,no
+2,2026-12-08,exp,knn,"{""n_neighbors"": 5}",drop typo rows,data check found 10x typos,6.46,1.256,no
+2,2026-12-08,exp,knn,"{""n_neighbors"": 10}",drop typo rows,data check found 10x typos,6.356,1.51,no
+2,2026-12-08,exp,knn,"{""n_neighbors"": 20}",drop typo rows,data check found 10x typos,6.293,1.634,no
+2,2026-12-08,exp,decision_tree,"{""max_depth"": 4}",drop typo rows,data check found 10x typos,6.839,1.64,no
+2,2026-12-08,exp,decision_tree,"{""max_depth"": 8}",drop typo rows,data check found 10x typos,6.133,0.963,yes
+2,2026-12-08,exp,decision_tree,"{""max_depth"": 12}",drop typo rows,data check found 10x typos,6.355,0.941,no
+3,2026-12-08,exp,dummy_median,{},drop sold-out days,sold-out days hide true demand,16.627,3.077,no
+3,2026-12-08,exp,same_weekday_last_week,{},drop sold-out days,sold-out days hide true demand,7.517,1.732,no
+3,2026-12-08,exp,linear_regression,{},drop sold-out days,sold-out days hide true demand,6.42,0.76,yes
+3,2026-12-08,exp,knn,"{""n_neighbors"": 5}",drop sold-out days,sold-out days hide true demand,7.16,1.724,no
+3,2026-12-08,exp,knn,"{""n_neighbors"": 10}",drop sold-out days,sold-out days hide true demand,6.85,1.843,no
+3,2026-12-08,exp,knn,"{""n_neighbors"": 20}",drop sold-out days,sold-out days hide true demand,6.739,1.788,no
+3,2026-12-08,exp,decision_tree,"{""max_depth"": 4}",drop sold-out days,sold-out days hide true demand,6.952,1.464,no
+3,2026-12-08,exp,decision_tree,"{""max_depth"": 8}",drop sold-out days,sold-out days hide true demand,7.12,0.839,no
+3,2026-12-08,exp,decision_tree,"{""max_depth"": 12}",drop sold-out days,sold-out days hide true demand,7.342,0.886,no
+4,2026-12-08,exp,dummy_median,{},"drop typo rows, drop sold-out days",both data fixes,16.627,3.077,no
+4,2026-12-08,exp,same_weekday_last_week,{},"drop typo rows, drop sold-out days",both data fixes,7.517,1.732,no
+4,2026-12-08,exp,linear_regression,{},"drop typo rows, drop sold-out days",both data fixes,6.42,0.76,yes
+4,2026-12-08,exp,knn,"{""n_neighbors"": 5}","drop typo rows, drop sold-out days",both data fixes,7.16,1.724,no
+4,2026-12-08,exp,knn,"{""n_neighbors"": 10}","drop typo rows, drop sold-out days",both data fixes,6.85,1.843,no
+4,2026-12-08,exp,knn,"{""n_neighbors"": 20}","drop typo rows, drop sold-out days",both data fixes,6.739,1.788,no
+4,2026-12-08,exp,decision_tree,"{""max_depth"": 4}","drop typo rows, drop sold-out days",both data fixes,6.952,1.464,no
+4,2026-12-08,exp,decision_tree,"{""max_depth"": 8}","drop typo rows, drop sold-out days",both data fixes,7.12,0.839,no
+4,2026-12-08,exp,decision_tree,"{""max_depth"": 12}","drop typo rows, drop sold-out days",both data fixes,7.342,0.886,no
+5,2026-12-08,v1,dummy_median,{},drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,17.405,3.946,no
+5,2026-12-08,v1,same_weekday_last_week,{},drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,7.517,1.732,no
+5,2026-12-08,v1,linear_regression,{},drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,6.361,0.898,no
+5,2026-12-08,v1,knn,"{""n_neighbors"": 5}",drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,6.46,1.256,no
+5,2026-12-08,v1,knn,"{""n_neighbors"": 10}",drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,6.356,1.51,no
+5,2026-12-08,v1,knn,"{""n_neighbors"": 20}",drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,6.293,1.634,no
+5,2026-12-08,v1,decision_tree,"{""max_depth"": 4}",drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,6.839,1.64,no
+5,2026-12-08,v1,decision_tree,"{""max_depth"": 8}",drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,6.133,0.963,yes
+5,2026-12-08,v1,decision_tree,"{""max_depth"": 12}",drop typo rows,v1 release: tree depth 8 (run 2); typo fix for the final refit,6.355,0.941,no
+6,2026-12-08,exp,dummy_median,{},"+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,17.405,3.946,no
+6,2026-12-08,exp,same_weekday_last_week,{},"+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,7.517,1.732,no
+6,2026-12-08,exp,linear_regression,{},"+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,6.382,0.92,no
+6,2026-12-08,exp,knn,"{""n_neighbors"": 5}","+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,6.477,1.28,no
+6,2026-12-08,exp,knn,"{""n_neighbors"": 10}","+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,6.349,1.486,no
+6,2026-12-08,exp,knn,"{""n_neighbors"": 20}","+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,6.34,1.673,no
+6,2026-12-08,exp,decision_tree,"{""max_depth"": 4}","+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,6.839,1.64,no
+6,2026-12-08,exp,decision_tree,"{""max_depth"": 8}","+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,6.125,0.944,yes
+6,2026-12-08,exp,decision_tree,"{""max_depth"": 12}","+ feature exam_start, drop typo rows",exam flag barely used: lag_7 already holds exam weeks after week 1; mark the first exam week,6.373,0.962,no

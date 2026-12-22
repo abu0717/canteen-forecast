@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block heading %}What we log{% endblock %}
+{% block content %}
+<div class="card">
+  <ul>
+    <li><b>Sales numbers</b> you enter (date, dish, portions sold, prepared, wasted, sold out). They are the labels the model learns from and show how accurate past forecasts were.</li>
+    <li><b>Every forecast</b> the page shows: time, day, dish, the inputs used (calendar, weather, past sales), the forecast, its range and the model version. Needed to compare live accuracy with offline accuracy.</li>
+    <li><b>Weather</b> for Tashkent from the free Open-Meteo forecast. Only the city's coordinates are sent.</li>
+  </ul>
+  <p>No names, phone numbers, card numbers or other personal data are collected. Customer orders are stored only as dish counts.
+    Only the project team and the canteen manager can see the database.</p>
+</div>
+{% endblock %}

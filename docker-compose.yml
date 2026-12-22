@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped          # restarts after a crash and after a server reboot
+    env_file: .env                   # MANAGER_PASSWORD lives here, never in git
+    volumes:
+      - canteen-data:/data           # database + models survive restarts and redeploys
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 60s
+  caddy:                             # HTTPS with an automatic free certificate
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    environment:
+      - DOMAIN=${DOMAIN}
+volumes:
+  canteen-data:
+  caddy-data:

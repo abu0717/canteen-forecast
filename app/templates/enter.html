@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block heading %}Enter sales{% endblock %}
+{% block content %}
+<p class="lead">Type the portions sold per dish. Each entry checks yesterday's forecast and teaches the next model.</p>
+
+{% if saved %}<div class="alert alert-ok">Saved {{ saved }} dish(es) for {{ day }}. Thank you!</div>{% endif %}
+{% for e in errors %}<div class="alert alert-error">{{ e }}</div>{% endfor %}
+{% for w in warnings %}<div class="alert alert-warn">{{ w }}</div>{% endfor %}
+
+<form method="post" class="card">
+  <div class="form-top">
+    <label for="date"><b>Date</b></label>
+    <input type="date" id="date" name="date" value="{{ day }}" required>
+  </div>
+  <div class="table-wrap">
+  <table class="entry-table">
+    <thead><tr><th>Dish</th><th>Sold</th><th>Prepared</th><th>Waste</th><th>Sold out</th></tr></thead>
+    <tbody>
+    {% for d in dishes %}
+      {% set f = d.food_id %}
+      <tr>
+        <td><b>{{ d.food_name }}</b> <span class="muted small">{{ f }}</span></td>
+        <td><input name="q_{{ f }}" inputmode="numeric" value="{{ values.get('q_' ~ f, '') }}" aria-label="{{ d.food_name }} sold"></td>
+        <td><input name="p_{{ f }}" inputmode="numeric" value="{{ values.get('p_' ~ f, '') }}" aria-label="{{ d.food_name }} prepared"></td>
+        <td><input name="w_{{ f }}" inputmode="numeric" value="{{ values.get('w_' ~ f, '') }}" placeholder="auto" aria-label="{{ d.food_name }} waste"></td>
+        <td><input type="checkbox" name="s_{{ f }}" {% if values.get('s_' ~ f) %}checked{% endif %} aria-label="{{ d.food_name }} sold out"></td>
+      </tr>
+    {% endfor %}
+      <tr>
+        <td colspan="5">
+          <span class="small muted">New dish?</span>
+          <input name="new_food_id" placeholder="id, e.g. D37" value="{{ values.get('new_food_id', '') }}">
+          <input name="new_food_name" placeholder="name" value="{{ values.get('new_food_name', '') }}">
+          <span class="small muted">Until the next retraining it uses the "same day last week" rule.</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="form-actions">
+    <button type="submit">Save sales</button>
+    {% if warnings %}<label class="confirm alert alert-warn"><input type="checkbox" name="confirm"> The numbers are correct, save anyway</label>{% endif %}
+  </div>
+  <p class="small muted">Enter all dishes of the day together: a dish left empty is saved as 0 sold. You can correct a number later by entering it again. Waste fills itself as prepared − sold.</p>
+</form>
+{% endblock %}

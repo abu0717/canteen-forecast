@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block heading %}Prep times{% endblock %}
+{% block content %}
+<p class="lead">How long one batch of each dish takes to cook. The schedule starts each batch this many minutes before its meal period.</p>
+
+{% if saved %}<div class="alert alert-ok">Cooking times saved. The forecast page uses them right away.</div>{% endif %}
+{% for e in errors %}<div class="alert alert-error">{{ e }}</div>{% endfor %}
+
+<form method="post" class="card">
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Dish</th><th>Cooking time (minutes)</th></tr></thead>
+    <tbody>
+    {% for d in dishes %}
+      <tr>
+        <td><b>{{ d.food_name }}</b> <span class="muted small">{{ d.food_id }}</span></td>
+        <td><input name="m_{{ d.food_id }}" inputmode="numeric" value="{{ d.prep_minutes }}" aria-label="{{ d.food_name }} cooking time in minutes" style="width:90px"> min</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="form-actions"><button type="submit">Save prep times</button></div>
+</form>
+{% endblock %}

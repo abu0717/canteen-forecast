@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block heading %}Monitoring{% endblock %}
+{% block content %}
+<p class="lead">Live accuracy next to the offline scores, and inputs unlike the training data.</p>
+
+<div class="tiles">
+  <div class="tile"><span class="tile-label">Live MAE</span><b>{{ live_mae if live_mae is not none else "–" }}</b><span class="small muted">{{ n_labelled }} forecasts with real sales</span></div>
+  <div class="tile"><span class="tile-label">Offline CV MAE</span><b>{{ meta.cv_mae }}</b><span class="small muted">model {{ meta.version }}</span></div>
+  <div class="tile"><span class="tile-label">Test MAE</span><b>{{ meta.test[meta.model].test_mae if meta.test else "–" }}</b><span class="small muted">Nov 16 – Dec 10, 2026</span></div>
+  <div class="tile"><span class="tile-label">Predictions logged</span><b>{{ n_logged }}</b><span class="small muted">{{ fallbacks }} used a fallback rule</span></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Live error per day</h2>
+  <p class="chart-legend"><span><i></i>live MAE, portions</span><span><i class="dashed"></i>offline CV MAE ({{ meta.cv_mae }})</span></p>
+  {% if chart %}{{ chart | safe }}{% else %}<p class="muted">Needs at least 2 days with entered sales.</p>{% endif %}
+  {% if daily %}
+  <details class="numbers">
+    <summary>Show the numbers</summary>
+    <table><thead><tr><th>Day forecast</th><th class="num">Live MAE</th></tr></thead><tbody>
+    {% for d in daily %}<tr><td>{{ d.target_date }}</td><td class="num">{{ d.abs_error }}</td></tr>{% endfor %}
+    </tbody></table>
+  </details>
+  {% endif %}
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h2 style="margin-top:0">Unusual inputs</h2>
+    <table><tbody>
+      <tr><td>Dishes the model never saw</td><td class="num"><b>{{ fallbacks }}</b></td></tr>
+      <tr><td>Temperature outside training range</td><td class="num"><b>{{ out_of_range }}</b></td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Predictions per day</h2>
+    <table><tbody>
+    {% for c in counts[-7:] %}<tr><td>{{ c.time }}</td><td class="num"><b>{{ c.n }}</b></td></tr>{% else %}<tr><td class="muted">None yet</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Model history</h2>
+    <ul class="timeline">{% for h in history %}<li><b>{{ h.to }}</b> <span class="muted small">{{ h.time }} · {{ h.reason }}</span></li>{% endfor %}</ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block heading %}{{ day.strftime("%A, %d %B") if day else "Forecast" }}{% endblock %}
+
+{% block chips %}
+  {% if cal %}
+    {% if cal.is_holiday %}<span class="pill-dark pill-warn">Holiday</span>{% endif %}
+    {% if cal.is_exam_week %}<span class="pill-dark"><i class="dot-live"></i>Exam week</span>{% endif %}
+    <span class="pill-dark">{{ "Class day" if cal.is_class_day else "No classes" }}</span>
+    {% if cal.temperature is not none %}
+      <span class="pill-dark">{{ "%.0f"|format(cal.temperature) }}°C · {{ "rain %.0f mm"|format(cal.rain) if cal.rain else "no rain" }}</span>
+    {% else %}
+      <span class="pill-dark">Weather unknown</span>
+    {% endif %}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block tools %}
+  <nav class="day-pills" aria-label="Choose a day">
+    {% for d in days %}
+      <a href="/?date={{ d }}" class="{{ 'active' if d == day else '' }}">{{ ["Today", "Tomorrow"][loop.index0] if loop.index0 < 2 else d.strftime("%a %d") }}</a>
+    {% endfor %}
+  </nav>
+{% endblock %}
+
+{% block content %}
+{% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+{% else %}
+
+{% if stale %}
+  <div class="alert alert-warn">The newest sales in the database are from {{ last_sales.strftime("%d %B") }}. The forecast uses old numbers until you <a href="/enter">enter the missing days</a>.</div>
+{% endif %}
+{% if is_today and items and total_sold is none %}
+  <div class="alert alert-warn">Today's sales are not entered yet. <a href="/enter">Enter them</a> at the end of the day to compare them with the forecast.</div>
+{% endif %}
+
+{% if items %}
+<section class="cards3">
+
+  {# ---------- card 1: the day's total #}
+  <article class="kpi">
+    <header class="kpi-head">
+      <span class="kpi-name"><span class="kpi-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2M17 2c-2 2-3 5-3 8h4v12"/></svg></span>Portions expected</span>
+      {% if dash.vs_last_week is not none %}
+        <span class="kpi-aside">vs last {{ day.strftime("%a") }} <b>{{ "%+d"|format(dash.vs_last_week) }}%</b></span>
+      {% endif %}
+    </header>
+    <div class="kpi-big">
+      <span class="big-num">{{ total_expected }}</span>
+      <span class="pill-soft">{{ items | rejectattr("forecast", "none") | list | length }} dishes</span>
+    </div>
+    <p class="kpi-sub">
+      {% if total_sold is not none %}Sold <b>{{ total_sold }}</b> · {{ "%+d"|format(total_sold - total_expected) }} vs the forecast
+      {% elif dash.last_week is not none %}Last {{ day.strftime("%A") }}: <b>{{ dash.last_week }}</b> sold
+      {% else %}Sum of {{ top_dishes|length }} dish forecasts{% endif %}
+    </p>
+    {# bar: the forecast (green) next to last week's sales (black line); the hatched part is the gap #}
+    {% set lw = dash.last_week or 0 %}
+    {% set scale = ([total_expected, lw] | max) * 1.25 or 1 %}
+    <div class="meter" role="img" aria-label="Forecast {{ total_expected }} portions{% if lw %}, last week {{ lw }}{% endif %}">
+      <span class="meter-fill" style="width: {{ (total_expected / scale * 100)|round(1) }}%"></span>
+      {% if lw > total_expected %}<span class="meter-hatch" style="left: {{ (total_expected / scale * 100)|round(1) }}%; width: {{ ((lw - total_expected) / scale * 100)|round(1) }}%"></span>{% endif %}
+      {% if lw %}<span class="meter-mark" style="left: {{ (lw / scale * 100)|round(1) }}%"></span>{% endif %}
+    </div>
+    <div class="meter-ticks">
+      {% for k in range(5) %}<span>{{ (scale * k / 4)|round|int }}</span>{% endfor %}
+    </div>
+    {% if lw %}<p class="meter-key"><span class="key key-fill"></span>forecast <span class="key key-mark"></span>last {{ day.strftime("%a") }}</p>{% endif %}
+    <div class="kpi-foot">
+      {% for it in top_dishes %}
+        <div><span>{{ it.food_name|truncate(18, True, "…") }}</span><b>{{ it.forecast }}</b></div>
+      {% endfor %}
+    </div>
+  </article>
+
+  {# ---------- card 2: recent sales and the forecast #}
+  <article class="kpi">
+    <header class="kpi-head">
+      <span class="kpi-name"><span class="kpi-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>Sold per day</span>
+      {% if dash.recent %}<span class="kpi-aside">Avg <b>{{ ((dash.recent | sum(attribute=1)) / dash.recent|length)|round|int }}</b></span>{% endif %}
+    </header>
+    {% if dash.recent %}
+      {% set last = dash.recent[-1] %}
+      <div class="kpi-big">
+        <span class="big-num">{{ last[1] }}</span>
+        <span class="pill-soft">{{ last[0].strftime("%a %d %b") }}</span>
+      </div>
+      <p class="kpi-sub">Last {{ dash.recent|length }} open days. <span class="key key-sold"></span>sold <span class="key key-fc"></span>forecast</p>
+      {{ chart | safe }}
+    {% else %}
+      <p class="kpi-sub">No sales yet.</p>
+    {% endif %}
+  </article>
+
+  {# ---------- card 3: busy days and model health #}
+  <article class="kpi">
+    <header class="kpi-head">
+      <span class="kpi-name"><span class="kpi-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Busy days</span>
+      {% if dash.lunch_share is not none %}<span class="kpi-aside">Lunch <b>{{ dash.lunch_share }}%</b></span>{% endif %}
+    </header>
+    {% set wmax = (dash.weekdays | map(attribute=1) | max) or 1 %}
+    {% set chosen = day.strftime("%a") %}
+    <div class="busy">
+      <div>
+        <p class="busy-label">Usual {{ day.strftime("%A") }}</p>
+        <span class="big-num">{{ (dash.weekdays | selectattr(0, "equalto", chosen) | map(attribute=1) | first) or "–" }}</span>
+        <p class="kpi-sub">average, last 8 weeks</p>
+      </div>
+      <div class="bars" role="img" aria-label="Average portions per weekday">
+        {% for name, v in dash.weekdays %}
+          <span class="bar {{ 'bar-on' if name == chosen else '' }}" style="height: {{ (v / wmax * 100)|round }}%" title="{{ name }}: {{ v }}"><i>{{ name[0] }}</i></span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="inset">
+      <div><span>Lunch rush</span><b>12–14</b></div>
+      <div><span>Typical error</span><b>±{{ cv_mae }}</b></div>
+      <div><span>Live error</span><b>{{ live_mae if live_mae is not none else "–" }}</b></div>
+      <p>How good were past forecasts? <a href="/monitoring">View model health</a></p>
+    </div>
+  </article>
+</section>
+{% endif %}
+
+{# ---------- the dishes #}
+<section class="panel">
+  <header class="panel-head">
+    <h2>What to cook</h2>
+    <div class="panel-actions">
+      <a href="/calendar" class="btn-outline">Edit day</a>
+      <a href="/enter" class="btn-dark">Enter sales</a>
+    </div>
+  </header>
+
+  {% if items %}
+  <div class="dish-table" role="table" aria-label="Forecast per dish">
+    <div class="dt-row dt-headrow" role="row">
+      <span role="columnheader">Dish</span>
+      <span role="columnheader" class="num">To cook</span>
+      <span role="columnheader" class="num">Likely</span>
+      <span role="columnheader" class="num hide-sm">Lunch batch</span>
+      <span role="columnheader" class="hide-sm">Start cooking</span>
+      <span role="columnheader" class="num">Sold</span>
+      <span aria-hidden="true"></span>
+    </div>
+    {% for it in items %}
+      {% set lunch = it.schedule | selectattr("slot", "equalto", "Lunch") | first %}
+      <details class="dt-item {{ 'dt-flag' if it.method != 'model' or it.warnings else '' }}">
+        <summary class="dt-row" role="row">
+          <span class="dt-dish">{{ it.food_name }}{% if it.warnings or it.method != "model" %}<i class="flag-dot" title="Has a note"></i>{% endif %}</span>
+          <span class="num dt-cook">{{ it.cook if it.cook is not none else "–" }}</span>
+          <span class="num muted">{{ "%d–%d"|format(it.lower, it.upper) if it.lower is not none else "–" }}</span>
+          <span class="num hide-sm">{{ lunch.portions if lunch else "–" }}</span>
+          <span class="hide-sm">{{ it.schedule[0].start_cooking if it.schedule else "–" }}</span>
+          <span class="num">{% if it.sold is not none %}<b>{{ it.sold }}</b>{% else %}<span class="muted">–</span>{% endif %}</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+
+        <div class="dt-more">
+          {% if it.forecast is not none %}
+            <div>
+              <p class="more-title">Likely sales</p>
+              {% set top = (it.upper * 1.15) if it.upper > 0 else 1 %}
+              <div class="range" role="img" aria-label="Likely sales between {{ it.lower }} and {{ it.upper }}, expected {{ it.forecast }}">
+                <span class="range-band" style="left: {{ (it.lower / top * 100)|round(1) }}%; width: {{ ((it.upper - it.lower) / top * 100)|round(1) }}%"></span>
+                <span class="range-mark" style="left: {{ (it.forecast / top * 100)|round(1) }}%"></span>
+              </div>
+              <p class="small muted">Expected <b>{{ it.forecast }}</b>, likely {{ it.lower }}–{{ it.upper }} (about 8 of 10 days fall inside).</p>
+              {% if it.sold is not none %}
+                {% set diff = it.sold - it.forecast %}
+                <p class="small">Sold <b>{{ it.sold }}</b>: {{ "exactly the forecast" if diff == 0 else "%d %s than the forecast"|format(diff|abs, "more" if diff > 0 else "fewer") }}</p>
+              {% endif %}
+              {% if it.calendar_effect %}
+                {% set e = it.calendar_effect %}
+                <p class="small effect">{% if e.delta == 0 %}{{ e.label }}: the model sees no difference for this dish{% else %}{{ e.label }}: <b>{{ "%+d"|format(e.delta) }}</b> vs a day without exams{% endif %}</p>
+              {% endif %}
+            </div>
+          {% else %}
+            <p class="small muted">No history yet: cook as usual and enter today's sales.</p>
+          {% endif %}
+
+          {% if it.schedule %}
+            <div>
+              <p class="more-title">When to cook <span>· {{ it.prep_minutes }} min per batch</span></p>
+              <ol class="steps">
+                {% for b in it.schedule %}
+                  <li><b class="step-time">{{ b.start_cooking }}</b> start <b>{{ b.portions }}</b> <span class="muted">for {{ b.slot }} {{ b.ready_by }}–{{ b.until }}</span></li>
+                {% endfor %}
+              </ol>
+            </div>
+          {% endif %}
+
+          {% if it.method != "model" or it.warnings %}
+            <div class="notes">
+              {% if it.method != "model" and it.forecast is not none %}<span class="note">Rule: same day last week</span>{% endif %}
+              {% for w in it.warnings %}<span class="note">{{ w }}</span>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  {% elif closed %}
+    <p class="empty">The restaurant is closed on Sundays. Choose another day above.</p>
+  {% else %}
+    <p class="empty">No dishes sold in the last 30 days. <a href="/enter">Enter sales</a> to get forecasts.</p>
+  {% endif %}
+
+  <details class="howto">
+    <summary>How to read this</summary>
+    <ul>
+      {% if cook_level == "upper" %}
+      <li><b>To cook</b> is the safe amount: sales stay below it on about 9 of 10 days.</li>
+      {% else %}
+      <li><b>To cook</b> is the expected sales: the single best guess. Real sales are higher on about one day in three.</li>
+      {% endif %}
+      <li><b>Likely</b> is the range where sales fall on about 8 of 10 days. If running out is worse than leftovers, cook closer to the upper number.</li>
+      <li><b>Lunch batch</b> and <b>start cooking</b> come from when this dish sold in the past. Click a dish to see all its batches; set cooking times on <a href="/dishes">Prep times</a>.</li>
+      <li>The model's typical error is about ±{{ cv_mae }} portions per dish. A dot after the name means the dish has a note.</li>
+    </ul>
+  </details>
+</section>
+{% endif %}
+{% endblock %}

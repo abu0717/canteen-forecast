@@ -1,0 +1,178 @@
+{
+  "version": "v1",
+  "trained_at": "2026-12-08 18:45:56",
+  "model": "decision_tree",
+  "params": {
+    "max_depth": 8
+  },
+  "data_fixes": ["drop typo rows"],
+  "metric": "MAE in portions per dish per day",
+  "cv_mae": 6.13,
+  "cv_std": 0.96,
+  "cv_mae_per_dish": {
+    "D01": 9.57,
+    "D02": 7.94,
+    "D03": 4.52,
+    "D04": 4.23,
+    "D05": 4.08,
+    "D06": 8.99
+  },
+  "cv_all_candidates": [
+    {
+      "model": "dummy_median",
+      "params": {},
+      "cv_mae": 17.41
+    },
+    {
+      "model": "same_weekday_last_week",
+      "params": {},
+      "cv_mae": 7.52
+    },
+    {
+      "model": "linear_regression",
+      "params": {},
+      "cv_mae": 6.36
+    },
+    {
+      "model": "knn",
+      "params": {
+        "n_neighbors": 5
+      },
+      "cv_mae": 6.46
+    },
+    {
+      "model": "knn",
+      "params": {
+        "n_neighbors": 10
+      },
+      "cv_mae": 6.36
+    },
+    {
+      "model": "knn",
+      "params": {
+        "n_neighbors": 20
+      },
+      "cv_mae": 6.29
+    },
+    {
+      "model": "decision_tree",
+      "params": {
+        "max_depth": 4
+      },
+      "cv_mae": 6.84
+    },
+    {
+      "model": "decision_tree",
+      "params": {
+        "max_depth": 8
+      },
+      "cv_mae": 6.13
+    },
+    {
+      "model": "decision_tree",
+      "params": {
+        "max_depth": 12
+      },
+      "cv_mae": 6.36
+    }
+  ],
+  "test": {
+    "decision_tree": {
+      "params": {
+        "max_depth": 8
+      },
+      "cv_mae": 6.13,
+      "test_mae": 5.64,
+      "test_mae_not_sold_out_days": 5.55,
+      "test_mae_per_dish": {
+        "D01": 8.61,
+        "D02": 6.67,
+        "D03": 4.93,
+        "D04": 3.67,
+        "D05": 2.1,
+        "D06": 7.89
+      }
+    },
+    "knn": {
+      "params": {
+        "n_neighbors": 20
+      },
+      "cv_mae": 6.29,
+      "test_mae": 5.55,
+      "test_mae_not_sold_out_days": 5.38,
+      "test_mae_per_dish": {
+        "D01": 10.12,
+        "D02": 6.93,
+        "D03": 4.34,
+        "D04": 4.06,
+        "D05": 2.45,
+        "D06": 5.37
+      }
+    },
+    "linear_regression": {
+      "params": {},
+      "cv_mae": 6.36,
+      "test_mae": 6.08,
+      "test_mae_not_sold_out_days": 6.14,
+      "test_mae_per_dish": {
+        "D01": 11.24,
+        "D02": 6.2,
+        "D03": 4.59,
+        "D04": 4.88,
+        "D05": 4.95,
+        "D06": 4.65
+      }
+    },
+    "same_weekday_last_week": {
+      "params": {},
+      "cv_mae": 7.52,
+      "test_mae": 8.48,
+      "test_mae_not_sold_out_days": 8.92,
+      "test_mae_per_dish": {
+        "D01": 19.29,
+        "D02": 9.61,
+        "D03": 6.0,
+        "D04": 5.25,
+        "D05": 3.07,
+        "D06": 7.68
+      }
+    },
+    "dummy_median": {
+      "params": {},
+      "cv_mae": 17.41,
+      "test_mae": 11.92,
+      "test_mae_not_sold_out_days": 10.55,
+      "test_mae_per_dish": {
+        "D01": 17.54,
+        "D02": 15.89,
+        "D03": 11.61,
+        "D04": 9.04,
+        "D05": 6.07,
+        "D06": 11.39
+      }
+    }
+  },
+  "test_period": ["2026-11-10", "2026-12-07"],
+  "trained_on": {
+    "from": "2026-01-12",
+    "until": "2026-12-07",
+    "rows": 1688,
+    "holdout_days": 0
+  },
+  "dishes": ["D01", "D02", "D03", "D04", "D05", "D06"],
+  "feature_ranges": {
+    "temperature": [-4.4, 33.7],
+    "rain": [0.0, 14.4],
+    "quantity": [1.0, 260.0]
+  },
+  "residual_range_80": {
+    "D01": [-7.7, 19.0],
+    "D02": [-12.9, 13.9],
+    "D03": [-4.9, 9.4],
+    "D04": [-5.6, 7.2],
+    "D05": [-6.6, 5.6],
+    "D06": [-9.6, 18.7],
+    "_all": [-7.6, 10.4]
+  },
+  "experiment_run": 5
+}

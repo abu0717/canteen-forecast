@@ -1,0 +1,9 @@
+run,date,version,model,params,what_changed,why,cv_mae,cv_std,kept
+1,2026-12-16,v1,dummy_median,{},all rows,"real data, models and settings from the notebook",1.698,0.298,no
+1,2026-12-16,v1,same_weekday_last_week,{},all rows,"real data, models and settings from the notebook",1.834,0.298,no
+1,2026-12-16,v1,linear_regression,{},all rows,"real data, models and settings from the notebook",1.577,0.193,no
+1,2026-12-16,v1,knn,"{""n_neighbors"": 40, ""weights"": ""distance""}",all rows,"real data, models and settings from the notebook",1.661,0.284,no
+1,2026-12-16,v1,decision_tree,"{""max_depth"": 6, ""min_samples_leaf"": 20}",all rows,"real data, models and settings from the notebook",1.579,0.216,no
+1,2026-12-16,v1,svr,"{""C"": 10, ""epsilon"": 0.1, ""gamma"": 0.003}",all rows,"real data, models and settings from the notebook",1.495,0.212,no
+1,2026-12-16,v1,random_forest,"{""max_features"": 0.2, ""min_samples_leaf"": 3}",all rows,"real data, models and settings from the notebook",1.515,0.195,no
+1,2026-12-16,v1,gradient_boosting,"{""learning_rate"": 0.02, ""max_depth"": 4, ""n_estimators"": 300}",all rows,"real data, models and settings from the notebook",1.499,0.171,yes

@@ -1,0 +1,8 @@
+# Python 3.10 to 3.13 (AutoGluon does not support 3.14)
+autogluon.tabular[lightgbm,catboost,xgboost,fastai]==1.6.3
+torch
+jupyterlab
+ipykernel
+matplotlib
+seaborn
+jinja2

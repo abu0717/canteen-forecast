@@ -1,0 +1,11 @@
+{
+  "live": "v1",
+  "history": [
+    {
+      "from": null,
+      "to": "v1",
+      "reason": "first release",
+      "time": "2026-12-16 11:24:56"
+    }
+  ]
+}
